@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  PROGETTO: Pagina web per il download dei report di sostenibilità
+  AZIENDA:  Fileni Alimentare S.p.A. (settore primario - allevamento biologico)
+  TRACCIA:  Tema 3 - Traccia 17 (CdS Informatica per le Aziende Digitali, L-31)
+  AUTORE:   Pietro Damiano Miano - Matr. 0312302197
+  TECNOLOGIE: HTML5 + CSS3
+  ----------------------------------------------------------------------------
+  NOTA SULLA STRUTTURA DEL FILE:
+  Questo documento HTML descrive ESCLUSIVAMENTE i contenuti e la loro
+  semantica (la "struttura"). Tutta la presentazione grafica (colori,
+  spaziature, layout responsive) è delegata al foglio di stile esterno
+  css/style.css, secondo il principio di separazione tra contenuto e
+  presentazione. I commenti che seguono spiegano la funzione di ogni blocco.
+  ============================================================================
+-->
+<html lang="it">
+<head>
+  <!-- Set di caratteri: UTF-8 per supportare correttamente accenti e simboli -->
+  <meta charset="UTF-8">
+
+  <!-- Viewport responsive: indica al browser di adattare la larghezza della
+       pagina a quella del dispositivo (fondamentale per il mobile) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Metadati descrittivi per motori di ricerca e anteprime social -->
+  <meta name="description" content="Portale di sostenibilità di Fileni: attività, impegni ambientali e download dei Bilanci di Sostenibilità.">
+  <meta name="author" content="Pietro Damiano Miano">
+
+  <title>Fileni · Sostenibilità e Report</title>
+
+  <!-- Collegamento al foglio di stile esterno -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       SKIP LINK (accessibilità)
+       Permette agli utenti che navigano da tastiera o screen reader di
+       saltare direttamente al contenuto principale, ignorando il menu.
+       ====================================================================== -->
+  <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
+
+  <!-- ======================================================================
+       HEADER + NAVIGAZIONE
+       L'elemento <header> contiene il logo testuale e la barra di
+       navigazione. <nav> racchiude i collegamenti interni (ancore) che
+       portano alle varie sezioni della pagina.
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Logo testuale: una semplice scritta stilizzata via CSS -->
+      <a class="logo" href="#top" aria-label="Fileni - Home">
+        Fileni<span class="logo-dot">.</span>
+      </a>
+
+      <!-- Navigazione principale. L'attributo aria-label dà un nome
+           accessibile al menu per gli screen reader -->
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <ul>
+          <li><a href="#azienda">Azienda</a></li>
+          <li><a href="#filiera">Filiera</a></li>
+          <li><a href="#impegni">Impegni</a></li>
+          <li><a href="#dati">Dati</a></li>
+          <li><a href="#report" class="nav-cta">Report</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Punto di riferimento per il link "torna su" -->
+  <span id="top"></span>
+
+  <!-- ======================================================================
+       MAIN: contenuto principale della pagina
+       ====================================================================== -->
+  <main id="contenuto">
+
+    <!-- ====================================================================
+         HERO: sezione di apertura con titolo e messaggio chiave.
+         Lo sfondo decorativo è generato interamente in CSS (gradiente +
+         pattern), così non servono immagini esterne e la pagina resta
+         leggera e funzionante offline.
+         ==================================================================== -->
+    <section class="hero" id="azienda">
+      <div class="container hero-inner">
+        <p class="eyebrow">Azienda alimentare familiare italiana · dal 1965</p>
+        <h1>La sostenibilità<br>che parte dalla&nbsp;terra</h1>
+        <p class="hero-lead">
+          Fileni è tra i principali produttori italiani di carni biologiche.
+          Dalla coltivazione dei terreni all'allevamento, ogni fase della
+          filiera è pensata per ridurre l'impatto ambientale e tutelare il
+          benessere animale. In questa pagina raccontiamo i nostri impegni e
+          mettiamo a disposizione i Bilanci di Sostenibilità da scaricare.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#report">Scarica i report</a>
+          <a class="btn btn-ghost" href="#impegni">Scopri gli impegni</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEZIONE AZIENDA: chi è Fileni.
+         Le "card" affiancate sono organizzate da CSS Grid (vedi style.css).
+         ==================================================================== -->
+    <section class="section" id="chi-siamo">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">Chi siamo</span>
+          <h2>Una storia di filiera, radicata nelle Marche</h2>
+          <p class="section-intro">
+            Fondata da Giovanni Fileni nel 1965 a partire da un piccolo
+            allevamento avicolo, oggi l'azienda gestisce una filiera integrata
+            che unisce agricoltura biologica, mangimistica e zootecnia. La sede
+            è a Cingoli, in provincia di Macerata.
+          </p>
+        </header>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Filiera integrata</h3>
+            <p>
+              Dalla terra alla tavola: coltivazione delle materie prime,
+              produzione dei mangimi, allevamento e trasformazione sono
+              gestiti all'interno della stessa filiera, per garantire
+              tracciabilità e controllo in ogni fase.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Vocazione biologica</h3>
+            <p>
+              Dal 2000 Fileni ha avviato una filiera biologica pioneristica.
+              Oggi la linea Fileni BIO è una delle più riconosciute in Italia
+              nel comparto delle carni bianche.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Società Benefit</h3>
+            <p>
+              Dal 2021 Fileni è una Società Benefit: gli obiettivi economici
+              convivono, per statuto, con quelli di impatto sociale e
+              ambientale, rendicontati ogni anno.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEZIONE FILIERA: come funziona la filiera, descritta come "percorso".
+         ==================================================================== -->
+    <section class="section section-alt" id="filiera">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">La filiera</span>
+          <h2>Dal campo al prodotto, in quattro passaggi</h2>
+          <p class="section-intro">
+            La filiera Fileni segue un percorso ordinato che parte dal suolo
+            e arriva alla distribuzione, mantenendo separati i circuiti
+            biologico e convenzionale.
+          </p>
+        </header>
+
+        <!-- Lista ordinata: rende esplicita la sequenza dei passaggi.
+             Lo stile a "timeline" è dato dal CSS. -->
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Agricoltura biologica</h3>
+              <p>
+                Coltivazione dei terreni senza agrofarmaci di sintesi, con
+                rotazioni colturali e concimazione organica, anche tramite
+                progetti di agricoltura rigenerativa.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Mangimistica</h3>
+              <p>
+                Mangimifici di proprietà che producono alimenti biologici e
+                convenzionali, con procedure dedicate a evitare le
+                contaminazioni tra i due circuiti.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Allevamento</h3>
+              <p>
+                Allevamenti di polli, tacchini e galline ovaiole su oltre un
+                milione di metri quadri, con quote crescenti di superfici
+                biologiche e standard di benessere animale.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Trasformazione e distribuzione</h3>
+              <p>
+                Lavorazione e confezionamento nei siti marchigiani,
+                certificati secondo i principali standard di qualità e
+                sicurezza alimentare, fino alla distribuzione.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEZIONE IMPEGNI: i pilastri della sostenibilità.
+         ==================================================================== -->
+    <section class="section" id="impegni">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">I nostri impegni</span>
+          <h2>Quattro direzioni di lavoro</h2>
+        </header>
+
+        <div class="grid grid-2">
+          <article class="card card-icon">
+            <div class="icon" aria-hidden="true">
+              <!-- Icone ufficiali Feather Icons (feathericons.com, licenza MIT),
+                   inserite inline nel codice: l'unico adattamento è il colore, che
+                   eredito dal CSS tramite "currentColor". Sono vettoriali, quindi
+                   restano nitide a ogni zoom e non aggiungono richieste di rete.
+                   Qui uso l'icona "wind", per richiamare aria ed emissioni. -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="feather feather-wind">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+              </svg>
+            </div>
+            <h3>Clima ed emissioni</h3>
+            <p>
+              Adesione al Climate Pledge con l'obiettivo di azzerare le
+              emissioni nette entro il 2040, e compensazione delle emissioni
+              di Scope 1 e 2 attraverso energia rinnovabile e progetti
+              ambientali.
+            </p>
+          </article>
+
+          <article class="card card-icon">
+            <div class="icon" aria-hidden="true">
+              <!-- Feather Icons: "heart", per il tema della cura e del benessere. -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <h3>Benessere animale</h3>
+            <p>
+              Rispetto dei criteri dello European Chicken Commitment (ECC),
+              tempi di crescita naturali, riduzione dell'uso di antibiotici e
+              spazi adeguati negli allevamenti.
+            </p>
+          </article>
+
+          <article class="card card-icon">
+            <div class="icon" aria-hidden="true">
+              <!-- Feather Icons: "package", il classico simbolo dello scatolo/imballaggio. -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="feather feather-package">
+                <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line>
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3>Packaging responsabile</h3>
+            <p>
+              Soluzioni come l'Eco Vassoio in carta certificata e l'uso
+              crescente di plastica riciclata e riciclabile, con studi LCA a
+              supporto delle scelte.
+            </p>
+          </article>
+
+          <article class="card card-icon">
+            <div class="icon" aria-hidden="true">
+              <!-- Feather Icons: "users", per le persone e la comunità del territorio. -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="feather feather-users">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Persone e territorio</h3>
+            <p>
+              Un ambiente di lavoro inclusivo e multiculturale, welfare
+              aziendale e sostegno alla formazione dei giovani sul territorio,
+              attraverso la Fondazione Marco Fileni e le collaborazioni con
+              le università.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEZIONE DATI: numeri chiave in evidenza.
+         ==================================================================== -->
+    <section class="section section-dark" id="dati">
+      <div class="container">
+        <header class="section-head section-head-light">
+          <span class="kicker">I numeri del 2024</span>
+          <h2>I dati in sintesi</h2>
+          <p class="section-intro">
+            Una selezione di indicatori tratti dal Bilancio di Sostenibilità
+            2024.
+          </p>
+        </header>
+
+        <div class="grid grid-4 stats">
+          <div class="stat">
+            <span class="stat-num">612<small>mln €</small></span>
+            <span class="stat-label">Fatturato netto di Gruppo</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">95<small>mln €</small></span>
+            <span class="stat-label">Fatturato linea biologica</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">2040</span>
+            <span class="stat-label">Obiettivo zero emissioni nette</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">50<small>+</small></span>
+            <span class="stat-label">Nazionalità tra i collaboratori</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEZIONE REPORT: per me è la parte più importante, perché è quella
+         che la traccia chiede espressamente. Ho preferito tenerla semplice
+         e solida invece di riempirla di effetti.
+         Ogni report è una "card" con titolo, breve descrizione e pulsante di
+         download. L'attributo "download" sul link <a> forza il browser a
+         scaricare il file invece di aprirlo nel visualizzatore; i PDF stanno
+         in locale nella cartella /report, così funziona tutto anche offline.
+         ==================================================================== -->
+    <section class="section" id="report">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">Area download</span>
+          <h2>Bilanci di Sostenibilità</h2>
+          <p class="section-intro">
+            Scarica e consulta i documenti in formato PDF.
+          </p>
+        </header>
+
+        <div class="grid grid-2">
+
+          <!-- REPORT 1: Bilancio completo 2024 -->
+          <article class="report-card">
+            <div class="report-badge" aria-hidden="true">PDF</div>
+            <h3 class="report-title">Bilancio di Sostenibilità 2024</h3>
+            <p class="report-meta">Settima edizione · standard GRI</p>
+            <p class="report-desc">
+              Il documento completo: governance, prodotti, benessere animale,
+              responsabilità ambientale, persone e dati economici.
+            </p>
+            <!--
+              Il pulsante di download:
+              - href punta al file locale dentro la cartella /report
+              - l'attributo "download" suggerisce al browser di scaricare il
+                file, proponendo il nome indicato come valore
+            -->
+            <a class="btn btn-primary btn-block"
+               href="report/Fileni-Bilancio-Sostenibilita-2024.pdf"
+               download="Fileni-Bilancio-Sostenibilita-2024.pdf">
+              Scarica · PDF
+            </a>
+          </article>
+
+          <!-- REPORT 2: Relazione di Impatto 2024 (documento della Società Benefit) -->
+          <article class="report-card">
+            <div class="report-badge" aria-hidden="true">PDF</div>
+            <h3 class="report-title">Relazione di Impatto 2024</h3>
+            <p class="report-meta">Documento della Società Benefit</p>
+            <p class="report-desc">
+              La relazione che, come previsto per le Società Benefit, rendiconta
+              il valore generato per persone e ambiente e gli obiettivi di
+              beneficio comune perseguiti nell'anno.
+            </p>
+            <a class="btn btn-primary btn-block"
+               href="report/Fileni-Relazione-di-Impatto-2024.pdf"
+               download="Fileni-Relazione-di-Impatto-2024.pdf">
+              Scarica · PDF
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="logo logo-footer">Fileni<span class="logo-dot">.</span></span>
+        <p class="footer-note">
+          Pagina dimostrativa realizzata per il Project Work universitario.
+          I contenuti si basano sul Bilancio di Sostenibilità 2024 di Fileni.
+        </p>
+      </div>
+      <nav aria-label="Navigazione footer" class="footer-nav">
+        <a href="#azienda">Azienda</a>
+        <a href="#impegni">Impegni</a>
+        <a href="#report">Report</a>
+        <a href="#top">Torna su &uarr;</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2024 Fileni &middot; Pagina a scopo didattico</p>
+    </div>
+  </footer>
+
+</body>
+</html>

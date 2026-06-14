@@ -1,0 +1,446 @@
+/* ==========================================================================
+   FOGLIO DI STILE - Portale Sostenibilità Fileni
+   --------------------------------------------------------------------------
+   Organizzazione del file:
+     1.  Variabili globali (custom properties)
+     2.  Reset e impostazioni di base
+     3.  Layout di utilità (container, griglie)
+     4.  Header e navigazione
+     5.  Hero
+     6.  Sezioni e titoli
+     7.  Card e componenti
+     8.  Timeline della filiera
+     9.  Sezione dati (statistiche)
+     10. Area download report
+     11. Pulsanti
+     12. Footer
+     13. Media query (responsive)
+     14. Accessibilità e preferenze utente
+   ========================================================================== */
+
+
+/* ============================= 1. VARIABILI ============================== */
+/* Le custom properties raccolgono in un unico punto i colori e le misure
+   ricorrenti: cambiando qui un valore, si aggiorna tutto il sito. */
+:root {
+  --verde:        #2f6b3c;   /* colore principale (richiama agricoltura) */
+  --verde-scuro:  #244f2d;
+  --verde-chiaro: #e7f1e8;
+  --terra:        #8a6d3b;   /* accento caldo */
+  --inchiostro:   #1f2421;   /* testo principale */
+  --grigio:       #5b635d;   /* testo secondario */
+  --grigio-chiaro:#f4f6f4;   /* sfondi tenui */
+  --bianco:       #ffffff;
+  --bordo:        #dde3dd;
+
+  --max-larghezza: 1100px;   /* larghezza massima del contenuto */
+  --raggio:        14px;     /* arrotondamento angoli */
+  --ombra:         0 6px 24px rgba(31, 36, 33, 0.08);
+  --transizione:   180ms ease;
+
+  /* Stack di font di sistema: nessun font esterno da scaricare,
+     così la pagina resta completamente offline e veloce. */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+}
+
+
+/* ========================= 2. RESET E BASE =============================== */
+/* box-sizing: border-box fa sì che padding e bordi rientrino nella
+   larghezza dichiarata, semplificando i calcoli di layout. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* scorrimento morbido verso le ancore */
+  scroll-padding-top: 80px;  /* compensa l'header fisso quando si salta a una sezione */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--inchiostro);
+  background: var(--bianco);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--verde); }
+
+h1, h2, h3 { line-height: 1.2; color: var(--inchiostro); }
+
+
+/* ===================== 3. LAYOUT DI UTILITÀ ============================== */
+/* Il container centra il contenuto e gli dà un margine laterale costante. */
+.container {
+  width: 100%;
+  max-width: var(--max-larghezza);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Griglie riutilizzabili basate su CSS Grid. Il numero nel nome indica
+   quante colonne mostrare sugli schermi ampi. */
+.grid { display: grid; gap: 24px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+
+/* ===================== 4. HEADER E NAVIGAZIONE ========================== */
+.site-header {
+  position: sticky;       /* l'header resta visibile durante lo scroll */
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);   /* leggera sfocatura dietro l'header */
+  border-bottom: 1px solid var(--bordo);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+/* Logo testuale: ho preferito una scritta in grassetto a un'immagine, così
+   non c'è nessun file da caricare. Il puntino finale è l'unico vezzo grafico. */
+.logo {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;   /* lettere un filo più strette: dà un'aria più "marchio" */
+  color: var(--verde);
+  text-decoration: none;
+}
+.logo-dot { color: var(--terra); }   /* il punto in marrone stacca dal verde del nome */
+
+.main-nav ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;   /* rimuove i pallini dalla lista del menu */
+  margin: 0;
+  padding: 0;
+}
+.main-nav a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--inchiostro);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background var(--transizione), color var(--transizione);
+}
+.main-nav a:hover { background: var(--verde-chiaro); color: var(--verde-scuro); }
+
+/* Il pulsante "Report" nella navbar è evidenziato come call-to-action. */
+.nav-cta {
+  background: var(--verde);
+  color: var(--bianco) !important;
+}
+.nav-cta:hover { background: var(--verde-scuro); }
+
+
+/* ============================== 5. HERO ================================= */
+.hero {
+  position: relative;
+  /* Sfondo decorativo generato in CSS: un gradiente verde con un motivo
+     a punti sovrapposto (radial-gradient ripetuto). Nessuna immagine. */
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.18) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(135deg, var(--verde) 0%, var(--verde-scuro) 100%);
+  color: var(--bianco);
+  padding: 96px 0;
+  text-align: center;
+}
+.hero-inner { max-width: 760px; margin-inline: auto; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+  margin: 0 0 12px;
+}
+.hero h1 {
+  /* clamp() è una piccola comodità: il titolo cresce insieme alla larghezza
+     della finestra (il valore centrale, 5vw), ma senza mai scendere sotto
+     2.2rem né superare 3.6rem. Così non devo scrivere regole diverse per
+     telefono, tablet e desktop: ci pensa il browser. */
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  margin: 0 0 20px;
+  color: var(--bianco);
+}
+.hero-lead {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  margin: 0 auto 32px;
+  max-width: 620px;
+}
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+
+/* ====================== 6. SEZIONI E TITOLI ============================= */
+.section { padding: 80px 0; }
+.section-alt { background: var(--grigio-chiaro); }   /* sfondo alternato */
+
+/* Intestazione che apre ogni sezione (occhiello + titolo + frase introduttiva).
+   La tengo stretta (max 680px) e centrata: righe troppo lunghe stancano l'occhio. */
+.section-head { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+/* L'"occhiello": la piccola etichetta verde maiuscola sopra al titolo
+   (es. "Chi siamo"). Serve a far capire al volo di cosa parla la sezione. */
+.kicker {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--verde);
+  margin-bottom: 10px;
+}
+.section-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin: 0 0 14px; }
+.section-intro { color: var(--grigio); margin: 0; font-size: 1.05rem; }
+
+
+/* ======================= 7. CARD E COMPONENTI ========================== */
+.card {
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 28px;
+  transition: transform var(--transizione), box-shadow var(--transizione);
+}
+/* Al passaggio del mouse la card si alza di pochi pixel e prende un'ombra:
+   un micro-movimento che la fa sembrare "viva" e suggerisce che è un elemento a sé. */
+.card:hover { transform: translateY(-4px); box-shadow: var(--ombra); }
+.card h3 { margin: 0 0 10px; font-size: 1.2rem; }
+.card p { margin: 0; color: var(--grigio); }
+
+/* Variante con icona in cima alla card */
+.card-icon .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: var(--verde-chiaro);
+  color: var(--verde);
+  margin-bottom: 16px;
+}
+
+
+/* ===================== 8. TIMELINE DELLA FILIERA ======================= */
+.steps {
+  list-style: none;     /* togliamo la numerazione automatica: la mostriamo noi */
+  margin: 0; padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.step {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-left: 4px solid var(--verde);  /* barra verde a sinistra */
+  border-radius: var(--raggio);
+  padding: 22px 26px;
+}
+/* Il numero del passaggio: un cerchio verde con la cifra bianca al centro.
+   "flex: 0 0 auto" gli impedisce di restringersi quando il testo accanto è lungo;
+   i tre display:flex servono solo a centrare perfettamente il numero nel cerchio. */
+.step-num {
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--verde);
+  color: var(--bianco);
+  font-weight: 700;
+  border-radius: 50%;   /* metà della larghezza = cerchio perfetto */
+}
+.step h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.step p { margin: 0; color: var(--grigio); }
+
+
+/* ===================== 9. SEZIONE DATI (STATISTICHE) =================== */
+.section-dark {
+  background: var(--verde-scuro);
+  color: var(--bianco);
+}
+.section-head-light h2 { color: var(--bianco); }
+.section-head-light .kicker { color: var(--verde-chiaro); }
+.section-head-light .section-intro { color: rgba(255,255,255,0.85); }
+
+.stats { text-align: center; }
+/* Ogni "stat" è un riquadro semitrasparente sopra lo sfondo verde scuro:
+   il bianco a bassa opacità crea un effetto vetro senza bisogno di immagini. */
+.stat {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--raggio);
+  padding: 28px 18px;
+}
+.stat-num {
+  display: block;
+  font-size: 2.6rem;     /* il numero deve "gridare", quindi grande e in grassetto */
+  font-weight: 800;
+  line-height: 1;
+  color: var(--bianco);
+}
+.stat-num small { font-size: 1rem; font-weight: 600; opacity: 0.8; margin-left: 4px; }  /* unità di misura più piccola accanto al numero */
+.stat-label {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+}
+
+
+/* ===================== 10. AREA DOWNLOAD REPORT ======================== */
+.report-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;     /* impila gli elementi in colonna */
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 28px;
+  box-shadow: var(--ombra);
+}
+.report-badge {
+  align-self: flex-start; /* allinea il badge a sinistra */
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--verde);
+  background: var(--verde-chiaro);
+  padding: 5px 10px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+.report-title { margin: 0 0 4px; font-size: 1.2rem; }
+.report-meta { margin: 0 0 14px; font-size: 0.85rem; color: var(--terra); font-weight: 600; }
+.report-desc { margin: 0 0 24px; color: var(--grigio); }
+/* margin-top:auto spinge il pulsante in fondo alla card, allineando tutti
+   i pulsanti sulla stessa riga anche se i testi hanno lunghezze diverse. */
+.report-card .btn { margin-top: auto; }
+
+
+/* ============================ 11. PULSANTI ============================= */
+/* Stile base condiviso da tutti i pulsanti. Le varianti (primary, ghost...)
+   cambiano solo i colori, così resta tutto coerente. */
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;        /* valore altissimo = bordi a "pillola" */
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background var(--transizione), color var(--transizione),
+              border-color var(--transizione), transform var(--transizione);
+}
+.btn:active { transform: translateY(1px); }   /* piccolo "affondo" al clic */
+
+/* "primary": il pulsante pieno verde, per l'azione principale (es. "Scarica"). */
+.btn-primary { background: var(--verde); color: var(--bianco); }
+.btn-primary:hover { background: var(--verde-scuro); }   /* si scurisce al passaggio del mouse */
+
+/* "ghost": trasparente con solo il bordo, per le azioni secondarie.
+   Lo uso nella hero, dove il fondo è già verde e un secondo pulsante pieno
+   "griderebbe" troppo accanto al primo. */
+.btn-ghost { background: transparent; color: var(--bianco); border-color: rgba(255,255,255,0.6); }
+.btn-ghost:hover { background: rgba(255,255,255,0.12); }   /* un velo di bianco appena percettibile */
+
+.btn-block { display: block; width: 100%; }  /* pulsante a tutta larghezza */
+
+
+/* ============================= 12. FOOTER ============================= */
+/* Fascia finale scura, con la nota sul progetto a sinistra e i link a destra. */
+.site-footer {
+  background: var(--inchiostro);
+  color: #cdd3cd;
+  padding-top: 48px;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;   /* nota a sinistra, navigazione a destra */
+  gap: 32px;
+  flex-wrap: wrap;                  /* su schermi stretti i due blocchi vanno a capo */
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.logo-footer { color: var(--bianco); font-size: 1.2rem; }
+.footer-note { max-width: 420px; margin: 12px 0 0; font-size: 0.92rem; color: #aab2aa; }
+.footer-nav { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.footer-nav a { color: #cdd3cd; text-decoration: none; font-size: 0.95rem; }
+.footer-nav a:hover { color: var(--bianco); }
+.footer-bottom { padding: 18px 0; }
+.footer-bottom p { margin: 0; font-size: 0.85rem; color: #8b938b; }
+
+
+/* ====================== 13. MEDIA QUERY (RESPONSIVE) =================== */
+/* I "breakpoint" sono le soglie di larghezza a cui cambio il layout.
+   Parto dal desktop e "smonto" le griglie via via che lo schermo si stringe. */
+
+/* Tablet: dove c'erano 3 o 4 colonne, ne tengo 2: restano leggibili. */
+@media (max-width: 900px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Smartphone: tutto su una sola colonna e menu compatto.
+   Ho scelto 620px come soglia dopo aver rimpicciolito la finestra a mano:
+   è il punto in cui le due colonne iniziavano a starci strette. */
+@media (max-width: 620px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+  .section { padding: 56px 0; }   /* meno respiro verticale: lo schermo è corto */
+  .hero { padding: 72px 0; }
+
+  /* Il menu va a capo e si centra sotto al logo, invece di stare in fila */
+  .header-inner { height: auto; flex-direction: column; gap: 10px; padding: 12px 0; }
+  .main-nav ul { flex-wrap: wrap; justify-content: center; }
+
+  .footer-inner { flex-direction: column; }   /* nota e link uno sotto l'altro */
+}
+
+
+/* =============== 14. ACCESSIBILITÀ E PREFERENZE UTENTE ================ */
+/* Lo "skip link" lo tengo nascosto fuori schermo (left: -9999px) finché non
+   riceve il focus da tastiera: in quel momento ricompare in alto a sinistra.
+   Così non disturba chi usa il mouse, ma è subito utile a chi naviga con il Tab. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--verde);
+  color: var(--bianco);
+  padding: 10px 16px;
+  border-radius: 0 0 8px 0;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }   /* al focus rientra nello schermo */
+
+/* Un contorno ben visibile quando un link o un pulsante riceve il focus:
+   indispensabile per chi non usa il mouse e si muove con la tastiera. */
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--terra);
+  outline-offset: 2px;
+}
+
+/* Rispetto la preferenza di sistema "riduci animazioni": chi soffre di
+   disturbi vestibolari la attiva, e io disattivo transizioni e scroll morbido. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
